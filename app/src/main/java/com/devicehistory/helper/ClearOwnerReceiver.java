@@ -10,10 +10,12 @@ public class ClearOwnerReceiver extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         if (intent == null) return;
         String action = intent.getAction();
-        if ("com.devicehistory.helper.CLEAR_OWNER".equals(action) || "com.devicehistory.helper.ACTION_CLEAR_OWNER".equals(action)) {
-            DevicePolicyManager dpm = (DevicePolicyManager) context.getSystemService(Context.DEVICE_POLICY_SERVICE);
-            if (dpm != null && dpm.isDeviceOwnerApp(context.packageName)) {
-                dpm.clearDeviceOwnerApp(context.packageName);
+        if ("com.devicehistory.helper.CLEAR_OWNER".equals(action)
+                || "com.devicehistory.helper.ACTION_CLEAR_OWNER".equals(action)) {
+            DevicePolicyManager dpm =
+                    (DevicePolicyManager) context.getSystemService(Context.DEVICE_POLICY_SERVICE);
+            if (dpm != null && dpm.isDeviceOwnerApp(context.getPackageName())) {
+                dpm.clearDeviceOwnerApp(context.getPackageName());
             }
         }
     }
